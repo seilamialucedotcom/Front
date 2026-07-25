@@ -1,0 +1,57 @@
+.toastContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 380px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  border: 1px solid transparent;
+  transition: opacity 0.2s ease-out;
+}
+
+.success {
+  background-color: #F0F7F1;
+  border-color: rgba(88, 122, 91, 0.25);
+  color: var(--accent-color);
+}
+
+.info {
+  background-color: #F0F6F9;
+  border-color: rgba(91, 130, 160, 0.25);
+  color: var(--info);
+}
+
+.error {
+  background-color: #FDF4F3;
+  border-color: rgba(192, 91, 83, 0.25);
+  color: var(--danger);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}

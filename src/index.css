@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Paleta de Colores Exclusiva */
+  --bg-color: #F9F8F6;       /* Crema ultra suave */
+  --text-color: #2C2A29;     /* Espresso oscuro */
+  --accent-color: #587A5B;   /* Verde oliva suave */
+  --accent-hover: #425F45;   /* Verde oliva más oscuro */
+  --accent-light: #EBF0EC;   /* Verde oliva ultra claro */
+  --card-bg: #FFFFFF;        /* Blanco puro */
+  
+  /* Tonos neutros secundarios */
+  --border-color: #EDECE8;   /* Borde suave crema-gris */
+  --text-muted: #726E6A;     /* Texto secundario espresso diluido */
+  --text-light: #A5A09B;     /* Texto auxiliar */
+  
+  /* Colores de estado */
+  --success: #587A5B;
+  --warning: #D9A05B;
+  --danger: #C05B53;
+  --info: #5B82A0;
+
+  /* Tipografías */
+  --font-title: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Sombras Modernas (Atenuadas y orgánicas) */
+  --shadow-sm: 0 2px 8px rgba(44, 42, 41, 0.03);
+  --shadow-md: 0 8px 24px rgba(44, 42, 41, 0.05);
+  --shadow-lg: 0 16px 40px rgba(44, 42, 41, 0.08);
+  --shadow-hover: 0 20px 48px rgba(88, 122, 91, 0.12); /* Sombra especial oliva */
+
+  /* Bordes Redondeados */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transiciones */
+  --transition-fast: all 0.15s ease;
+  --transition-normal: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Medidas */
+  --header-height: 80px;
+  --max-width: 1280px;
+}
+
+/* Reset y Estilos Básicos */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--text-color);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2DFDA;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CDC9C2;
+}
+
+/* Clases de Utilidad Comunes */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.align-center {
+  display: flex;
+  align-items: center;
+}
+
+.space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Transiciones de página básicas */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

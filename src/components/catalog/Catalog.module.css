@@ -1,0 +1,348 @@
+/* Estructura del Catálogo (Filtros + Grilla) */
+.catalogContainer {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .catalogContainer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* 1. Panel de Filtros Lateral */
+.filterPanel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 100px;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.filterTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clearFiltersBtn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  transition: var(--transition-fast);
+}
+
+.clearFiltersBtn:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.filterSection {
+  margin-bottom: 24px;
+}
+
+.filterSectionTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Filtro de Rango de Precio */
+.priceRangeContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.priceSlider {
+  width: 100%;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.priceLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Listado de Checkboxes */
+.checkboxList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.checkboxLabel:hover {
+  color: var(--text-color);
+}
+
+.checkboxInput {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #C4C0B9;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  background-color: var(--card-bg);
+}
+
+.checkboxInput:checked {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.checkboxInput:checked::after {
+  content: "✓";
+  color: var(--card-bg);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* 2. Grilla de Productos */
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.resultsCount {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.emptyState {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.emptyStateIcon {
+  color: var(--text-light);
+}
+
+.emptyStateTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* 3. Tarjeta de Producto (ProductCard) */
+.productCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-normal);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-color);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 160px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 16px;
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-slow);
+}
+
+.productCard:hover .productImage {
+  transform: scale(1.06);
+}
+
+.categoryTag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+  margin-bottom: 8px;
+}
+
+.brandName {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.productName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  height: 40px; /* Altura fija para alinear el grid */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.description {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  height: 50px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.footerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.priceWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.unitSymbol {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.addBtn {
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  box-shadow: 0 2px 6px rgba(88, 122, 91, 0.2);
+}
+
+.addBtn:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* Modificador cuando el producto ya está en el carrito */
+.quantityControls {
+  display: flex;
+  align-items: center;
+  background-color: var(--accent-light);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 8px;
+  border: 1px solid rgba(88, 122, 91, 0.15);
+}
+
+.qtyBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-bg);
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 1px 3px rgba(44, 42, 41, 0.05);
+  transition: var(--transition-fast);
+}
+
+.qtyBtn:hover {
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+}
+
+.qtyValue {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  min-width: 14px;
+  text-align: center;
+}

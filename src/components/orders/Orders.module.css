@@ -1,0 +1,328 @@
+.ordersPage {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.ordersTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.ordersSubtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+}
+
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Tarjeta de Orden Individual */
+.orderCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.orderCard:hover {
+  border-color: rgba(88, 122, 91, 0.25);
+  box-shadow: var(--shadow-md);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.orderIdSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderId {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.orderDate {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Colores de badges según estado */
+.status_1 { /* Pendiente */
+  background-color: #FEF3C7;
+  color: #D97706;
+}
+
+.status_2 { /* Preparando */
+  background-color: #E0F2FE;
+  color: #0284C7;
+}
+
+.status_3 { /* En Camino */
+  background-color: #F3E8FF;
+  color: #7C3AED;
+}
+
+.status_4 { /* Entregado */
+  background-color: var(--accent-light);
+  color: var(--accent-color);
+}
+
+/* Detalles de Envío */
+.shippingSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+}
+
+.shippingInfoTitle {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.shippingInfoContent {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Barra de Progreso del Estado de la Orden */
+.progressBarContainer {
+  margin: 24px 0;
+  position: relative;
+}
+
+.progressBar {
+  height: 4px;
+  background-color: var(--border-color);
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.progressBarActive {
+  height: 4px;
+  background-color: var(--accent-color);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  transition: width 0.4s ease;
+}
+
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+}
+
+.progressStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+}
+
+.stepDot {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-color);
+  transition: var(--transition-fast);
+}
+
+.stepDotActive {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+}
+
+.stepDotCompleted {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+}
+
+.stepLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-light);
+  transition: var(--transition-fast);
+  background-color: var(--card-bg);
+  padding: 0 4px;
+}
+
+.stepLabelActive {
+  color: var(--accent-color);
+}
+
+.stepLabelCompleted {
+  color: var(--text-color);
+}
+
+/* Acordeón de Productos */
+.accordionBtn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.accordionBtn:hover {
+  background-color: #EFECE6;
+}
+
+.accordionContent {
+  margin-top: 16px;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderItemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  gap: 16px;
+}
+
+.itemMainInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.itemThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.itemTitle {
+  font-weight: 600;
+}
+
+.itemQuantity {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.itemPriceSummary {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Total General */
+.orderTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.totalLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.totalValue {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+/* Estado Vacío */
+.emptyOrders {
+  text-align: center;
+  padding: 80px 24px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.emptyTitle {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.emptyDesc {
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+.shopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: var(--transition-normal);
+}
+
+.shopBtn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,388 @@
+.cartPage {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.cartTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+.cartLayout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .cartLayout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* 1. Listado de Artículos del Carrito */
+.itemsSection {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cartItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cartItem:first-child {
+  padding-top: 0;
+}
+
+.itemImage {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background-color: var(--bg-color);
+  flex-shrink: 0;
+}
+
+.itemDetails {
+  flex: 1;
+}
+
+.itemName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 4px;
+}
+
+.itemMeta {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.itemPrice {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.itemControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.removeBtn {
+  color: var(--text-light);
+  transition: var(--transition-fast);
+  padding: 6px;
+  border-radius: var(--radius-full);
+}
+
+.removeBtn:hover {
+  color: var(--danger);
+  background-color: #FDF3F2;
+}
+
+/* Controles de cantidad simplificados */
+.qtyContainer {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color);
+  border-radius: var(--radius-full);
+  padding: 2px;
+  border: 1px solid var(--border-color);
+}
+
+.qtyBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-bg);
+  font-weight: bold;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.qtyBtn:hover {
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+}
+
+.qtyVal {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* 2. Sección del Resumen y Formulario */
+.summarySection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summaryCard, .checkoutCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-color);
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+/* Formulario de Checkout */
+.formGroup {
+  margin-bottom: 16px;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.formInput, .formSelect {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  background-color: var(--bg-color);
+  transition: var(--transition-fast);
+}
+
+.formInput:focus, .formSelect:focus {
+  border-color: var(--accent-color);
+  background-color: var(--card-bg);
+  box-shadow: 0 0 0 3px rgba(88, 122, 91, 0.1);
+}
+
+.shippingToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.toggleBtn {
+  padding: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+  background-color: var(--bg-color);
+}
+
+.toggleBtnActive {
+  background-color: var(--accent-light);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  transition: var(--transition-normal);
+  box-shadow: 0 4px 12px rgba(88, 122, 91, 0.2);
+}
+
+.submitBtn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(88, 122, 91, 0.3);
+}
+
+/* 3. Estados Vacíos y Éxito */
+.emptyCart {
+  text-align: center;
+  padding: 80px 24px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.emptyCartTitle {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.emptyCartDesc {
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+.shopLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transition: var(--transition-normal);
+}
+
+.shopLink:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Éxito de Compra */
+.successCard {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 48px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.successIcon {
+  color: var(--accent-color);
+  background-color: var(--accent-light);
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(88, 122, 91, 0.15);
+}
+
+.successTitle {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.successDesc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.orderDetailsCard {
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: left;
+}
+
+.orderDetailRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 0.88rem;
+}
+
+.orderDetailRow:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.actionButtonsRow {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.viewOrdersBtn {
+  flex: 1;
+  padding: 12px;
+  background-color: var(--accent-color);
+  color: var(--card-bg);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-normal);
+}
+
+.viewOrdersBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+.continueShoppingBtn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-normal);
+  background-color: var(--bg-color);
+}
+
+.continueShoppingBtn:hover {
+  background-color: #EFECE6;
+}

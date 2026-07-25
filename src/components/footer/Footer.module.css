@@ -1,0 +1,152 @@
+.footer {
+  background-color: var(--text-color); /* Fondo espresso oscuro */
+  color: #EFECE6; /* Letra color crema claro */
+  padding: 60px 0 24px 0;
+  margin-top: 80px;
+  border-top: 1px solid var(--border-color);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  color: var(--card-bg); /* Blanco puro */
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.link {
+  color: #CDC9C2;
+  transition: var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--card-bg);
+  transform: translateX(4px);
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #CDC9C2;
+}
+
+.contactIcon {
+  color: var(--accent-color);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.brandText {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #CDC9C2;
+}
+
+/* Libro de Reclamaciones */
+.libroReclamaciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-top: 8px;
+  transition: var(--transition-fast);
+  color: #EFECE6;
+}
+
+.libroReclamaciones:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-color);
+}
+
+.libroText {
+  text-align: left;
+}
+
+.libroTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: block;
+}
+
+.libroSubtitle {
+  font-size: 0.68rem;
+  color: #CDC9C2;
+}
+
+/* Bottom Bar */
+.bottomBar {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: #A5A09B;
+}
+
+.signature {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: #A5A09B;
+  font-weight: 500;
+}
+
+.signature strong {
+  color: #EFECE6;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .bottomBar {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
